@@ -3,12 +3,11 @@ import Layout from '../layouts/Layout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const categories = [
-  { name: 'Name', detail: 'Direction', color: 'from-violet-100 to-white', symbol: 'N' },
-  { name: 'postD', detail: 'Social Media Posts', color: 'from-fuchsia-50 to-white', symbol: '◼' },
-  { name: 'wallD', detail: 'Desktop & Mac Wallpapers', color: 'from-blue-50 to-white', symbol: '▰' },
-  { name: 'coverD', detail: 'Book & Album Covers', color: 'from-amber-50 to-white', symbol: '▭' },
-  { name: 'logoD', detail: 'Logo Design & Branding', color: 'from-emerald-50 to-white', symbol: '◎' },
-  { name: 'artD', detail: 'Digital Art & Creative Works', color: 'from-rose-50 to-white', symbol: '✦' }
+  { name: 'postD', image: '/images/post.png' },
+  { name: 'coverD', image: '/images/book.png' },
+  { name: 'wallD', image: '/images/wallpeper.png' },
+  { name: 'artD', image: '/images/art.png' },
+  { name: 'logoD', image: '/images/logo.png' }
 ];
 ---
 
@@ -19,7 +18,7 @@ const categories = [
       <h1 class="mx-auto max-w-5xl text-[clamp(4.2rem,11vw,9.5rem)] font-bold leading-[0.86] tracking-[-0.075em] text-ink">
         Built to<br />stand out.
       </h1>
-      <a href={`${base}/posts/`} class="mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_40px_rgba(29,29,31,0.16)] transition hover:-translate-y-0.5">
+      <a href={`${base}/posts/`} class="mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-white shadow-[0_12px_40px_rgba(29,29,31,0.16)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(29,29,31,0.22)]">
         Explore
         <span aria-hidden="true">→</span>
       </a>
@@ -33,21 +32,23 @@ const categories = [
         <h2 class="text-5xl font-bold tracking-[-0.055em] sm:text-7xl">DIZARTA one</h2>
       </header>
 
-      <div class="grid gap-3 md:grid-cols-2">
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
         {categories.map((category, index) => (
           <div
             data-reveal
-            class={`group flex min-h-32 items-center gap-5 rounded-[1.7rem] bg-gradient-to-br ${category.color} px-6 py-5 transition duration-500 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_18px_50px_rgba(29,29,31,0.08)]`}
+            class="group flex flex-col items-center gap-3 text-center transition duration-300 hover:scale-[1.03]"
             style={`transition-delay: ${index * 70}ms`}
           >
-            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-[1.25rem] border border-black/[0.05] bg-white/80 text-2xl font-semibold text-ink shadow-sm transition duration-500 group-hover:rotate-3 group-hover:scale-105">
-              {category.symbol}
-            </span>
-            <span>
-              <strong class="block text-2xl font-bold tracking-tight text-ink">{category.name}</strong>
-              <span class="mt-1 block text-sm text-ink/55">{category.detail}</span>
-            </span>
-            <span class="ml-auto grid h-10 w-10 shrink-0 place-items-center rounded-full border border-black/[0.06] bg-white text-xl transition duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+            <div class="grid aspect-square w-full max-w-40 place-items-center overflow-hidden rounded-[1.7rem] bg-[#111] p-5">
+              <img
+                src={category.image}
+                alt=""
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <strong class="text-xl font-bold tracking-tight text-ink">
+              {category.name}
+            </strong>
           </div>
         ))}
       </div>
